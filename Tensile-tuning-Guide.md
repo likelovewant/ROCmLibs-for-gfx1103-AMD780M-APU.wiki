@@ -126,7 +126,7 @@ here is the list I am using , for your reference only , run each line ,one by on
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_gb_tt_asm_full.yaml ./
 
 ```
-will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HB_GB.yaml
+will generate  4 different files in name navi34_Cijk_Alik_Bjlk_HB_GB.yaml
 
 ```
 
@@ -137,7 +137,7 @@ will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HB_GB.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_sb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_sb_tt_asm_full.yaml ./
 ```
-will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HB.yaml
+will generate  4 different files in name navi34_Cijk_Alik_Bjlk_HB.yaml
 
 ```
 
@@ -151,7 +151,7 @@ will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HB.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_gb_tt_asm_full.yaml ./
 
 ```
-will generate  4 different file in name  /navi34_Cijk_Alik_Bjlk_HHS_BH_GB.yaml
+will generate  4 different files in name  /navi34_Cijk_Alik_Bjlk_HHS_BH_GB.yaml
 
 ```
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_sb_nn_asm_full.yaml ./
@@ -162,7 +162,7 @@ will generate  4 different file in name  /navi34_Cijk_Alik_Bjlk_HHS_BH_GB.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_sb_tt_asm_full.yaml ./
 
 ```
-will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HHS_BH.yaml
+will generate  4 different files in name navi34_Cijk_Alik_Bjlk_HHS_BH.yaml
 
 ```
 
@@ -172,7 +172,7 @@ will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HHS_BH.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_gb_tt_asm_full.yaml ./
 
 ```
-will generate  4 different file in name navi34_cijk_Bljk_SB_GB.yaml
+will generate  4 different files in name navi34_cijk_Bljk_SB_GB.yaml
 
 ```
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_nn_asm_full.yaml ./
@@ -180,15 +180,15 @@ will generate  4 different file in name navi34_cijk_Bljk_SB_GB.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_tt_asm_full.yaml ./
 ```
-will generate  4 different file in name navi34_cijk_Bljk_SB.yaml
+will generate  4 different files in name navi34_cijk_Bljk_SB.yaml
 
-```
-```
+
 There are some files not in navi 21 ,
 you may edit those files like below with name in asm_full.yaml, replace the information with your .or ignore it .
 
 missing file 
 ```
+
 dgemm rocblas_dgemm_..._asm_full.yaml
 
 rocblas_hpa_bfloat16_..._asm_full.yaml (will generate  navi34_Cijk_Alik_Bjlk_I8II_BH.yaml)
@@ -199,7 +199,7 @@ mfma_igemm_nn_asm_full.yaml ( will generate navi34_Cijk_Ailk_Bljk_BBS_BH.yaml)
 
 ```
 
-more information for tuning is [here](https://github.com/ROCm/Tensile/tree/develop/tuning) and tensile [tuning .tex](https://github.com/ROCm/Tensile/blob/develop/tuning_docs/tensile_tuning.tex)and a pdf version available in [here]()
+more information for tuning is [here](https://github.com/ROCm/Tensile/tree/develop/tuning) and tensile [tuning .tex](https://github.com/ROCm/Tensile/blob/develop/tuning_docs/tensile_tuning.tex) and a pdf version available in [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/tensile_tuning.pdf)
 
 Rocblas build on linux ,follow this [guide](https://rocm.docs.amd.com/projects/rocBLAS/en/latest/install/Linux_Install_Guide.html#linux-install)
 
