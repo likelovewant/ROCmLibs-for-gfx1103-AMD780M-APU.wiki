@@ -111,7 +111,7 @@ Then run one by one get the rest of information .make sure to back up your build
 
 Then run this one by one ,make sure change the navi34 in the code to your named for your gpu library .or simple change back to navi21,and use the file in navi21 and replace the information with yours. and run the code as example show as above .
 
-here is the list I am using , for your reference only 
+here is the list I am using , for your reference only , run each line ,one by one 
 
 ```
 
@@ -125,12 +125,21 @@ here is the list I am using , for your reference only
 
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_gb_tt_asm_full.yaml ./
 
+```
+will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HB_GB.yaml
+
+```
+
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_sb_nn_asm_full.yaml ./
 
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_sb_nt_asm_full.yaml ./
 
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_sb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hgemm_sb_tt_asm_full.yaml ./
+```
+will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HB.yaml
+
+```
 
 
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_gb_nn_asm_full.yaml ./
@@ -141,7 +150,10 @@ here is the list I am using , for your reference only
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_gb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_gb_tt_asm_full.yaml ./
 
+```
+will generate  4 different file in name  /navi34_Cijk_Alik_Bjlk_HHS_BH_GB.yaml
 
+```
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_sb_nn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_sb_nt_asm_full.yaml ./
 
@@ -149,34 +161,45 @@ here is the list I am using , for your reference only
 
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_hpa_hgemm_sb_tt_asm_full.yaml ./
 
+```
+will generate  4 different file in name navi34_Cijk_Alik_Bjlk_HHS_BH.yaml
 
+```
 
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_gb_nn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_gb_nt_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_gb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_gb_tt_asm_full.yaml ./
 
+```
+will generate  4 different file in name navi34_cijk_Bljk_SB_GB.yaml
 
+```
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_nn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_nt_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_tt_asm_full.yaml ./
+```
+will generate  4 different file in name navi34_cijk_Bljk_SB.yaml
 
 ```
+```
 There are some files not in navi 21 ,
-you may edit those files like blow with name in asm_full.yaml, replace the information with your .or ignore it .
+you may edit those files like below with name in asm_full.yaml, replace the information with your .or ignore it .
 
 missing file 
 ```
 dgemm rocblas_dgemm_..._asm_full.yaml
 
-rocblas_hpa_bfloat16_..._asm_full.yaml
+rocblas_hpa_bfloat16_..._asm_full.yaml (will generate  navi34_Cijk_Alik_Bjlk_I8II_BH.yaml)
 
-rocblas_igemm_asm_full_nn.yaml
+rocblas_igemm_asm_full_nn.yaml ( will generate 4xi8 files , make sure the value in the asm cap to true(set in the common.py or AsmCaps.py) ,if you machine don't support 4xi8 initaly)
+
+mfma_igemm_nn_asm_full.yaml ( will generate navi34_Cijk_Ailk_Bljk_BBS_BH.yaml)
 
 ```
 
-more information for tuning is [here](https://github.com/ROCm/Tensile/tree/develop/tuning) and tensile [tuning .tex](https://github.com/ROCm/Tensile/blob/develop/tuning_docs/tensile_tuning.tex)
+more information for tuning is [here](https://github.com/ROCm/Tensile/tree/develop/tuning) and tensile [tuning .tex](https://github.com/ROCm/Tensile/blob/develop/tuning_docs/tensile_tuning.tex)and a pdf version available in [here]()
 
 Rocblas build on linux ,follow this [guide](https://rocm.docs.amd.com/projects/rocBLAS/en/latest/install/Linux_Install_Guide.html#linux-install)
 
