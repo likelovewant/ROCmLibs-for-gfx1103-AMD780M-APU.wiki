@@ -2,7 +2,7 @@ Welcome to the ROCmLibs-for-gfx1103-AMD780M-APU- wiki!
 
 
 ## This is a guide to build roclabs for rocm on windows ,if already have library ,please skip this .
-Make sure ,you have follows listed software available on your pc  （it will automaticly download if don't have it when you run `python rdeps.py`)
+Make sure ,you have follows listed software available on your pc  （it will automaticly download if don't have it when you run `python rdeps.py` , make sure you have `python ,git ,and HIP SDK` first)
 #### 1,Visual Studio 2022
 #### 2,Python
 #### 3.Strawberry Perl
