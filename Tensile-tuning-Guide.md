@@ -47,7 +47,7 @@ Ubuntu: `sudo apt install python3 python3-yaml libomp-dev libboost-program-optio
 * Ubuntu: `sudo apt install libmsgpack-dev` if you're using the msgpack backend
 * Ubuntu: `sudo apt install libtinfo-dev` if you're using the YAML backend \
 
-its better to download both . its may not update anythings as we already install theme by `./install.sh -d `
+its better to download both . its may not update anythings as we already install them by `./install.sh -d `
 
 `sudo apt install cmake`
 
