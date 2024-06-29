@@ -4,15 +4,27 @@ Due to the limitations of officially supported graphics cards for ROCm, many AMD
 
  the ROCm version of [LM Studio](http://lmstudio.ai/rocm).
 
+For version later than v0.2.24 , Download the common version first https://lmstudio.ai/
+
+then install the ROCms extension pack as guide [here](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
+
 ## Edit 
 `C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`
 Add your graphics card model, such as `gfx1103`.
 
+For version later than v0.2.25
+
+The location would be in `C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
+
 ## Replace 
-the `llama.dll` in the same folder (you can get it from` C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` ( if you have supported ollama files0, otherwise download it from [here](https://github.com/likelovewant/ollama-for-amd/releases) as `ollama-windows-amd64.zip`, try get earlier released version , test on v0.1.40 or ealier,  on v0.1.47 not works untill new LM Studio release ).
+the `llama.dll` in the same folder (you can get it from` C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` ( if you have supported ollama files0, otherwise download it from [here](https://github.com/likelovewant/ollama-for-amd/releases) as `ollama-windows-amd64.zip`, try get earlier released version , test on v0.1.40 or ealier, For `LM stuidio  v0.2.25` and later , use `llama.dll` in ollama version later than v0.1.46).
 
 ## Then
  replace your graphics card's `rocblas.dll` and `rocblas/library in C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\bin` (if not available, you can obtain them from this repo or build your rocblas.dll by the method on this wiki).
+
+For version later than v0.2.25
+
+The location would be in `C:\Users\Username\.cache\lm-studio\extensions\backends\vendor\win-llama-rocm-vendor`
 
 ## (Optional)`
  For `C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_cpu`, you can replace the `llama.dll` (you can get it from `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\cpu_avx2` or download it) or use `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\cpu_avx` (some CPUs belong to the AVX series, please search accordingly).
@@ -21,7 +33,8 @@ Since LM Studio does not support AVX CPUs, you can test by replacing the files y
 ## To test 
 if ROCm can be used, right-click to switch to ROCm and load the model. If the model loads successfully, it indicates that the setup is working (remember to close the program completely and restart the app).
 
-If it doesn't work, please edit the file located at `C:\Users\IAM\AppData\Local\LM-Studio\packages.`
+Note:(edit this only for version before v0.2.24, later version is not necessary)
+If it doesn't work, please edit the file located at `C:\Users\Username\AppData\Local\LM-Studio\packages.`
 
 Open the `LM-Studio-0.2.24-full.nupkg` file with` VS Code`( or unzip it ,and zip it back when done ), search for `gfx1100`, and replace it with your graphics card model, such as `gfx1103`.
 
