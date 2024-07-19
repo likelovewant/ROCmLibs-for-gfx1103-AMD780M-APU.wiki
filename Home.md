@@ -13,14 +13,14 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 * **Strawberry Perl:**  (Download from [https://strawberryperl.com/](https://strawberryperl.com/))
 * **CMake:** (Download from [https://cmake.org/download/](https://cmake.org/download/))
 * **Git:** (Download from [https://git-scm.com/](https://git-scm.com/))
-* **HIP SDK:** (Download from [https://developer.amd.com/opencl/rocm/](https://developer.amd.com/opencl/rocm/))
+* **HIP SDK:** (Download from [https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html))
 
 ###  Downloading the Source Code:
 
 1. **rocBLAS:** Download the latest version ([https://github.com/ROCm/rocBLAS](https://github.com/ROCm/rocBLAS/releases)).
    * **ROCm 5.7.0:**  Download `rocBLAS 3.1.0`
 [rocBLAS 3.1.0 for ROCm 5.7.0](https://github.com/ROCm/rocBLAS/releases/tag/rocm-5.7.0)
-    * **ROCm 6.1.2:** Download `Tensile 4.40.0`
+    * **ROCm 6.1.2:** Download `rocBLAS 4.1.2`
 [rocBLAS 4.1.2 for ROCm 6.1.2](https://github.com/ROCm/rocBLAS/releases/tag/rocm-6.1.2)
 
 2. **Tensile:** Download the appropriate version:([https://github.com/ROCm/Tensile](https://github.com/ROCm/Tensile/releases))
@@ -112,6 +112,7 @@ python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading--no-merge-architectu
 **Important:**
 
 * Replace `"gfx1101;gfx1103"` with the correct GPU or APU architecture names for your system.Make sure sepearte with ";"if you have more than one arches build .
+* Make sure read the  Editing Tensile/Common.py blow before to build .
 * For ROCm 6.1.2, change the path to `C:\rocm\Tensile-rocm-6.1.2`.
 * The specific commands and patch files may vary depending on your setup and ROCm version.
 
