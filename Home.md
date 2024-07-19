@@ -112,7 +112,7 @@ python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading--no-merge-architectu
 **Important:**
 
 * Replace `"gfx1101;gfx1103"` with the correct GPU or APU architecture names for your system.Make sure sepearte with ";"if you have more than one arches build .
-* Make sure read the  Editing Tensile/Common.py blow before to build .
+* Make sure read the  Editing Tensile/Common.py and blow before to build .
 * For ROCm 6.1.2, change the path to `C:\rocm\Tensile-rocm-6.1.2`.
 * The specific commands and patch files may vary depending on your setup and ROCm version.
 
