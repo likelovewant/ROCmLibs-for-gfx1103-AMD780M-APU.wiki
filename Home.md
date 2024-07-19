@@ -46,7 +46,7 @@ These steps are necessary for specific configurations of ROCm and may not be req
 #### For hip 5.7.0:
 
 1. Download
-[Tensile-fix-fallback-arch-build.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-AP-/blob/main/Tensile-fix-fallback-arch-build.patch).
+[Tensile-fix-fallback-arch-build.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build.patch).
 
 2. Place the patch file in your `Tensile` folder (e.g., `C:\ROCM\Tensile-rocm-5.7.0`).
 
@@ -62,7 +62,7 @@ patch content to `TensileCreateLibrary.py`, you may also skip this steps if you 
 #### For hip 6.1.2:
 
 1. Download
-[Tensile-fix-fallback-arch-build-hip-6.1.2.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-MD780M-APU/blob/main/Tensile-fix-fallback-arch-build-hip-6.1.2.patch).
+[Tensile-fix-fallback-arch-build-hip-6.1.2.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build-hip-6.1.2.patch).
 
 2. Place the patch file in your `Tensile` folder (e.g., `C:\ROCM\Tensile-rocm-6.1.2`).
 
