@@ -17,7 +17,7 @@ For version later than v0.2.25
 The location would be in `C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
 
 ## Replace 
-the `llama.dll` in the same folder (you can get it from` C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` ( if you have supported ollama files0, otherwise download it from [here](https://github.com/likelovewant/ollama-for-amd/releases) as `ollama-windows-amd64.zip`, try get earlier released version , test on v0.1.40 or ealier, For `LM stuidio  v0.2.25` and later , use `llama.dll` in ollama version later than v0.1.46).
+the `llama.dll` in the same folder (you can get it from` C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` ( if you have supported ollama files0, otherwise download it from [here](https://github.com/likelovewant/ollama-for-amd/releases) as `ollama-windows-amd64.zip`, try get earlier released version , test on v0.1.40 or ealier, For `LM stuidio  v0.2.25` and later , use `llama.dll` in ollama version later than v0.1.46, note the ollama version later than v0.2 may not fully support due to the overupdate in llama.cpp. while the LM stuido update very slowly, had to move both llama.dll and ggml.dll in to LM Studio extensions, based on test , are able to load model but oup geberish like GGGGGGGG if ask anything like hello ,ie v).
 
 ## Then
  replace your graphics card's `rocblas.dll` and `rocblas/library in C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\bin` (if not available, you can obtain them from this repo or build your rocblas.dll by the method on this wiki).
