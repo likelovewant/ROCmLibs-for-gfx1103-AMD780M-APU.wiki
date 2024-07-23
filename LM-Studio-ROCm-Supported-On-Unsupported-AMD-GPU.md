@@ -1,45 +1,119 @@
-Due to the limitations of officially supported graphics cards for ROCm, many AMD graphics cards are also constrained and can only utilize the OpenCL version. We can leverage some methods to support adding graphics cards to LM Studio by compiling Rocm ourselves. This guide is specifically for Windows users, while Linux users should not encounter such issues.
+##  Using AMD Graphics Cards with LM Studio
 
-## First, download and install
+This guide helps Windows users get their AMD graphics cards working with LM Studio. Linux users shouldn't face
+these issues.
 
- the ROCm version of [LM Studio](http://lmstudio.ai/rocm).
+**Why is this necessary?** Officially supported ROCm drivers for LM Studio are limited, meaning many AMD graphics
+cards can only use the OpenCL version.
 
-For version later than v0.2.24 , Download the common version first https://lmstudio.ai/
+**The solution:** We can compile ROCm ourselves to support your specific AMD graphics card.
 
-then install the ROCms extension pack as guide [here](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
+###  Step-by-Step Guide:
 
-## Edit 
-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`
-Add your graphics card model, such as `gfx1103`.
+1. **Download and Install:**
+    * For versions of LM Studio before v0.2.24, download the ROCm version directly from [LM
+Studio](http://lmstudio.ai/rocm).
+    * For versions v0.2.24 or later, first download the common version from [LM Studio](https://lmstudio.ai/).
+Then install the ROCms extension pack following the instructions here:
+[https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
 
-For version later than v0.2.25
+2. **Edit the Backend Manifest:**
+    * **LM Studio versions before v0.2.25:** Open this file:
+`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\esources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`
+    * **LM Studio versions v0.2.25 or later:** Open this file:
+`C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
+    * Add your graphics card model to the list. For example, if you have an AMD780M, add `"gfx1103"`. You can
+find your card's model number online or in device manager.
 
-The location would be in `C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
+3. **Replace `llama.dll`:**
+   * Find the `llama.dll` file: It's located either in
+`C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` (if you have supported Ollama files) or
+download it from
+[https://github.com/likelovewant/ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases)
+as `ollama-windows-amd64.zip`.
+   * **Important:** For LM Studio v0.2.25 and later, use the `llama.dll` from an Ollama version later than
+v0.1.46. Earlier versions may be more stable.
+   * Replace the existing `llama.dll` file in the same folder as your backend-manifest.json with the downloaded
+one.
 
-## Replace 
-the `llama.dll` in the same folder (you can get it from` C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` ( if you have supported ollama files0, otherwise download it from [here](https://github.com/likelovewant/ollama-for-amd/releases) as `ollama-windows-amd64.zip`, try get earlier released version , test on v0.1.40 or ealier, For `LM stuidio  v0.2.25` and later , use `llama.dll` in ollama version later than v0.1.46, note the ollama version later than v0.2 may not fully support due to the overupdate in llama.cpp. while the LM stuido update very slowly, had to move both llama.dll and ggml.dll in to LM Studio extensions, based on test , are able to load model but oup geberish like GGGGGGGG if ask anything like hello ,ie v).
+**Troubleshooting:**
 
-## Then
- replace your graphics card's `rocblas.dll` and `rocblas/library in C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\bin` (if not available, you can obtain them from this repo or build your rocblas.dll by the method on this wiki).
+* **"GGGGGGGGG" output:** This indicates a compatibility issue between Ollama llama.cpp and LM Studio versions llama.cpp. Try
+using an earlier released Ollama version (v0.1.48 or earlier).
 
-For version later than v0.2.25
+* **"For ollama version later than v0.2:**  replace llama.dll and move ggml.dll in to LM Studio extensions ( currently not support untill LM Studio update ,maybe later than v0.2.27 )
+
+* **Other problems:** Check the LM Studio forums and GitHub for solutions specific to your graphics card model and
+LM Studio version.
+
+This section provides advanced instructions for Windows users to get their AMD graphics cards working with LM
+Studio.
+
+
+**Important:** If you're already using a compatible version of LM Studio, skip this section.
+
+
+### 2 Rocm Support Step-by-Step Guide:
+
+1. **Replace  `rocblas.dll` and Library:**
+    * **LM Studio versions before v0.2.25:** Find the `rocblas.dll` and library files in this folder:
+`C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\bin`
+    * **LM Studio versions v0.2.25 or later:** Find the files in this folder:
+`C:\Users\Username\.cache\lm-studio\extensions\backends\vendor\win-llama-rocm-vendor`
+
+   If you don't have them, download them from [this repo](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases) or build your own `rocblas.dll` following the instructions on the wiki. Make sure to replace the existing files with the new ones for your GPU models.
+
+2. **(Optional) Test CPU Support:**
+    * **For LM Studio versions before v0.2.24 only:** You can try replacing the `llama.dll` in this folder:
+`C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_cpu`.
+    * Download `llama.dll` from `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\cpu_avx2` (if
+available) or download it online. You can also use the files from
+`C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\cpu_avx` if your CPU uses the AVX series.
+
+3. **Test ROCm:**
+   * Right-click within LM Studio and select "Switch to ROCm."
+   * Load a model. If it loads successfully, you've set everything up correctly! Remember to close the program
+completely and restart it for changes to take effect.
+
+
+**Troubleshooting:**
+
+* **Still not working?** Check the `LM-Studio-0.2.24-full.nupkg` file in your LM Studio installation directory
+(e.g., `C:\Users\Username\AppData\Local\LM-Studio\packages`).
+* Consult the LM Studio forums and GitHub for solutions specific to your graphics card model and LM Studio
+version.
+
 
 The location would be in `C:\Users\Username\.cache\lm-studio\extensions\backends\vendor\win-llama-rocm-vendor`
 
-## (Optional)`
- For `C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_cpu`, you can replace the `llama.dll` (you can get it from `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\cpu_avx2` or download it) or use `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\cpu_avx` (some CPUs belong to the AVX series, please search accordingly).
-Since LM Studio does not support AVX CPUs, you can test by replacing the files yourself.
 
-## To test 
-if ROCm can be used, right-click to switch to ROCm and load the model. If the model loads successfully, it indicates that the setup is working (remember to close the program completely and restart the app).
+This section provides **advanced troubleshooting** steps for using AMD GPUs with LM Studio versions before
+v0.2.25.
 
-Note:(edit this only for version before v0.2.24, later version is not necessary)
-If it doesn't work, please edit the file located at `C:\Users\Username\AppData\Local\LM-Studio\packages.`
-
-Open the `LM-Studio-0.2.24-full.nupkg` file with` VS Code`( or unzip it ,and zip it back when done ), search for `gfx1100`, and replace it with your graphics card model, such as `gfx1103`.
+**Caution:** Modifying `.nupkg` files can potentially break your installation. Proceed with caution and back up
+your LM Studio folder before making changes.
 
 
-Currently available models include: `gfx803; gfx900; gfx902; gfx940; gfx941; gfx942; gfx90c; gfx906; gfx1010; gfx1011; gfx1012; gfx1030; gfx1031; gfx1032; gfx1033; gfx1034; gfx1035; gfx1036; gfx1100; gfx1101; gfx1102; gfx1103` (Note: `gfx803` is known to be unusable, but you can try it yourself).
+###  Modifying the `.nupkg` File:
 
-Based on current testing, the response speed is much slower than Ollama, but it can load smoothly from the graphics card without excessive CPU consumption. This is for entertainment and experience purposes only.
+1. **Open the Package:** Use VS Code (or any suitable program) to open the `LM-Studio-0.2.24-full.nupkg` file
+located in your LM Studio installation directory (e.g., `C:\Users\Username\AppData\Local\LM-Studio\packages`).
 
+2. **Search for "gfx1100":** Within the `.nupkg` file, search for the string "gfx1100".
+
+3. **Replace with Your Model:** Replace all instances of "gfx1100" with your specific AMD graphics card model
+(e.g., "gfx1103").
+
+4. **Rezip the File:** After making the changes, re-archive the `.nupkg` file using a suitable tool (e.g., 7-Zip).
+
+
+
+###  Important Notes:
+
+* **Available Models:** This modification is based on the assumption that your graphics card model is listed in
+this set: `gfx803; gfx900; gfx902; gfx940; gfx941; gfx942; gfx90c; gfx906; gfx1010; gfx1011; gfx1012; gfx1030;
+gfx1031; gfx1032; gfx1033; gfx1034; gfx1035; gfx1036; gfx1100; gfx1101; gfx1102; gfx1103`
+* **gfx803 Warning:** Please note that "gfx803" is reported to be unstable.
+
+* **Performance Expectations:** Even with this modification, performance may be significantly slower than using
+Ollama. This method is primarily for experimental purposes and exploring GPU utilization in LM Studio.
