@@ -18,7 +18,7 @@ Then install the ROCms extension pack following the instructions here:
 [https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
 
 2. **Edit the Backend Manifest:**
-    * **LM Studio versions before v0.2.25:** Open this file:
+    * **LM Studio versions before v0.2.25 and v0.2.28 (Maybe later):** Open this file:
 `C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\esources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`( change the path for different version)
     * **LM Studio versions v0.2.25 or later:** Open this file:
 `C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
