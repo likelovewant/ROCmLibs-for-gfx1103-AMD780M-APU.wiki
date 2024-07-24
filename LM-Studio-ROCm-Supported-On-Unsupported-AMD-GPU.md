@@ -11,15 +11,15 @@ cards can only use the OpenCL version.
 ###  Step-by-Step Guide:
 
 1. **Download and Install:**
-    * For versions of LM Studio before v0.2.24, download the ROCm version directly from [LM
+    * For versions of LM Studio before v0.2.24 and v0.2.28 (maybe later), download the ROCm version directly from [LM
 Studio](http://lmstudio.ai/rocm).
-    * For versions v0.2.24 or later, first download the common version from [LM Studio](https://lmstudio.ai/).
+    * For versions later than v0.2.24 , first download the common version from [LM Studio](https://lmstudio.ai/).
 Then install the ROCms extension pack following the instructions here:
 [https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
 
 2. **Edit the Backend Manifest:**
     * **LM Studio versions before v0.2.25:** Open this file:
-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\esources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`
+`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\esources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`( change the path for different version)
     * **LM Studio versions v0.2.25 or later:** Open this file:
 `C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
     * Add your graphics card model to the list. For example, if you have an AMD780M, add `"gfx1103"`. You can
@@ -36,12 +36,22 @@ v0.1.46. Earlier versions may be more stable.
    * Replace the existing `llama.dll` file in the same folder as your backend-manifest.json with the downloaded
 one.
 
-**Troubleshooting:**
+## Troubleshooting Ollama Llama.cpp with LM Studio
 
-* **"GGGGGGGGG" output:** This indicates a compatibility issue between Ollama llama.cpp and LM Studio versions llama.cpp. Try
-using an earlier released Ollama version (v0.1.48 or earlier).
+Here's how to fix common issues you might encounter when using Ollama llama.cpp with LM Studio:
 
-* **"For ollama version later than v0.2:**  replace llama.dll and move ggml.dll in to LM Studio extensions ( currently not support untill LM Studio update ,maybe later than v0.2.27 )
+**"GGGGGGGGG" Output:** This error usually means there's a compatibility problem between your Ollama version and
+the LM Studio version.
+
+* **Try these solutions:**
+    * Use an older Ollama version (v0.1.48 or earlier).
+    * If you're using LM Studio v0.2.28, enable Flash Attention.
+
+**Ollama Versions After v0.2:**
+
+*  **File Placement:** If you're using an Ollama version newer than v0.2, move the `llama.dll` and `ggml.dll`
+files into your `LM Studio extensions` folder or  `llama_rocm folder`.
+    * **Important:** This only works with LM Studio v0.2.28 or later (maybe). Make sure not to rename any other files!
 
 * **Other problems:** Check the LM Studio forums and GitHub for solutions specific to your graphics card model and
 LM Studio version.
@@ -94,7 +104,7 @@ v0.2.25.
 your LM Studio folder before making changes.
 
 
-###  Modifying the `.nupkg` File:
+###(Don't do this ,unless you had try the previous steps many times)  Modifying the `.nupkg` File  :
 
 1. **Open the Package:** Use VS Code (or any suitable program) to open the `LM-Studio-0.2.24-full.nupkg` file
 located in your LM Studio installation directory (e.g., `C:\Users\Username\AppData\Local\LM-Studio\packages`).
