@@ -62,6 +62,7 @@ sudo apt-get update
 
 ```
 ```
+sudo apt-get install libzstd-dev
 ```
 sudo apt-get install -y clang-17 lldb-17 lld-17
 ```
@@ -71,6 +72,7 @@ if report error ,saying there is missing link for msgpack
 pip install msgpack 
 
 ```
+
 
 now , we set up the envrionment .
 
