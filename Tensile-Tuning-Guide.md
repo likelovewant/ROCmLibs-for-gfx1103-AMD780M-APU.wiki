@@ -61,8 +61,7 @@ sudo add-apt-repository "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-17 
 sudo apt-get update
 
 ```
-```
-sudo apt-get install libzstd-dev
+
 ```
 sudo apt-get install -y clang-17 lldb-17 lld-17
 ```
@@ -72,11 +71,12 @@ if report error ,saying there is missing link for msgpack
 pip install msgpack 
 
 ```
-
+```
+sudo apt-get install libzstd-dev
+```
 
 now , we set up the envrionment .
 
-```
 
 3, test the environment and get the library file 
 ```
@@ -84,10 +84,21 @@ git clone https://github.com/ROCmSoftwarePlatform/Tensile
 
 cd tensile 
 ```
+**"If your GPUs are out of official support, you can try editing the arch definitions in Tensile via VS Code. **
+
+1.  **Locate Supported Architectures:** Look for any official supported architectures listed (e.g., "gfx1102").
+2.  **Add Your GPU Information:** Beside each existing architecture, add your GPU's architecture information using
+a similar format.
+3.  **Find 'ISA' Lines:** Search for lines containing ` 11, 0, 2` (or similar). This indicates the supported
+instruction set architecture.
+4.  **Modify 'ISA' Code:** Add your GPU's ISA code alongside the existing one (e.g., `ISA: 11, 0, 2, 11, 0, 3`).
+**Remember to replace `11, 0, 3` with the correct ISA code for your specific GPU.**
+
+
 A sample tuning file can be found in `./Tensile/Configs/rocblas_sgemm_example.yaml. `
 
 
-This file generates a library for` gfx1030`. If you are running on a different architecture, you will first need to edit the line that says ArchitectureName: `"gfx1030"` at the bottom of the file. change `Device ID `to your` gpu's Device ID `. get it by `rocminfo` Then, you can run the benchmark as follows:
+This file generates a library for` gfx1030`. If you are running on a different architecture, you will first need to edit the line that says ArchitectureName: `"gfx1030"` at the bottom of the file. change `Device ID `to your` gpu's Device ID `. get it by `rocminfo` and info availalbe [here]( https://github.com/GPUOpen-Tools/device_info/blob/master/DeviceInfo.cpp) Then, you can run the benchmark as follows:
 ```
 mkdir build
 
@@ -174,7 +185,7 @@ will generate  4 different files in name navi34_Cijk_Alik_Bjlk_HHS_BH.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_gb_tt_asm_full.yaml ./
 
 ```
-will generate  4 different files in name navi34_cijk_Bljk_SB_GB.yaml
+will generate  4 different files in name navi34_cijk_Bljk_SB_GB.yaml `( failed to generate logic  by this four file ,except tt file)`
 
 ```
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_nn_asm_full.yaml ./
@@ -182,7 +193,7 @@ will generate  4 different files in name navi34_cijk_Bljk_SB_GB.yaml
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_tn_asm_full.yaml ./
 ../Tensile/bin/Tensile ../Tensile/Configs/navi34/rocblas_sgemm_sb_tt_asm_full.yaml ./
 ```
-will generate  4 different files in name navi34_cijk_Bljk_SB.yaml
+will generate  4 different files in name navi34_cijk_Bljk_SB.yaml `( failed to generate logic  by this four file ,except tt file)`
 
 
 There are some files not in navi 21 ,
@@ -200,6 +211,27 @@ rocblas_igemm_asm_full_nn.yaml ( will generate 4xi8 files , make sure the value 
 mfma_igemm_nn_asm_full.yaml ( will generate navi34_Cijk_Ailk_Bljk_BBS_BH.yaml)
 
 ```
+
+"**Important:** The default Tensile configuration file might not include support for all GPUs. If you encounter
+errors when running Tensile, carefully review the terminal output. It will often provide clues about missing or
+incorrect architecture information.
+
+**Troubleshooting Steps:**
+1. **Identify Missing Information:**  The error messages should point to specific architectures that are not
+properly defined in the config file.
+2. **Edit the Config File:** Add the necessary information for your GPU, following the format used for existing
+entries (refer to previous instructions on adding architecture details and ISA codes).
+
+**Note:**
+* Editing configuration files can be risky, so proceed with caution! Back up your original file before making any
+changes.
+* For newer architectures like RNDA3, there may be a lack of pre-defined configurations.  You might need to
+consult official documentation, explore community forums, or experiment carefully to determine the correct
+settings.
+
+**Future Updates:**
+Official updates to Tensile are often necessary to provide complete support for new GPUs and architectures."
+
 
 more information for tuning is [here](https://github.com/ROCm/Tensile/tree/develop/tuning) and tensile [tuning .tex](https://github.com/ROCm/Tensile/blob/develop/tuning_docs/tensile_tuning.tex) and a pdf version available in [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/tensile_tuning.pdf)
 
