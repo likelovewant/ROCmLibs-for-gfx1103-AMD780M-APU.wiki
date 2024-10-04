@@ -8,6 +8,7 @@ cards can only use the OpenCL version.
 
 **The solution:** We can compile ROCm ourselves to support your specific AMD graphics card.
 
+The steps maybe changes due to LM Studio update . However,the basic rule are same . ( make sure grab llama.dll and ggml.dll from ollama for amd builded with rocm5.7 rather than rocm6.1.2 unstill lm studio update their rocm extension to 6.1.2) ( test work untill to latest 0.3.3)
 ###  Step-by-Step Guide:
 
 1. **Download and Install:**
@@ -25,15 +26,15 @@ Then install the ROCms extension pack following the instructions here:
     * Add your graphics card model to the list. For example, if you have an AMD780M, add `"gfx1103"`. You can
 find your card's model number online or in device manager.
 
-3. **Replace `llama.dll`:**
-   * Find the `llama.dll` file: It's located either in
+3. **Replace `llama.dll` and `ggml.dll`:**
+   * Find the `llama.dll` and `ggml.dll` file: It's located either in
 `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` (if you have supported Ollama files) or
 download it from
 [https://github.com/likelovewant/ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases)
 as `ollama-windows-amd64.zip`.
    * **Important:** For LM Studio v0.2.25 and later, use the `llama.dll` from an Ollama version later than
 v0.1.46. Earlier versions may be more stable.
-   * Replace the existing `llama.dll` file in the same folder as your backend-manifest.json with the downloaded
+   * Replace the existing `llama.dll` and `ggml.dll` file in the same folder as your backend-manifest.json with the downloaded
 one.
 
 ## Troubleshooting Ollama Llama.cpp with LM Studio
