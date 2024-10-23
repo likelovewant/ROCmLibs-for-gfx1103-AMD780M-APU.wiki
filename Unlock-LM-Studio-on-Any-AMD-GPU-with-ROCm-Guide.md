@@ -8,7 +8,7 @@ cards can only use the OpenCL version.
 
 **The solution:** We can compile ROCm ourselves to support your specific AMD graphics card.
 
-The steps maybe changes due to LM Studio update . However,the basic rule are same . ( make sure grab llama.dll and ggml.dll from ollama for amd builded with rocm5.7 rather than rocm6.1.2 unstill lm studio update their rocm extension to 6.1.2) ( test work untill to latest 0.3.3)
+The steps maybe changes due to LM Studio update . However,the basic rule are same . ( make sure grab llama.dll and ggml.dll from ollama for amd builded with rocm5.7 ,update , from v0.3.4 ,lmstudio update the library to  rocm6.1.2 ) ( test work untill to latest 0.3.5)
 ###  Step-by-Step Guide:
 
 1. **Download and Install:**
@@ -17,6 +17,7 @@ Studio](http://lmstudio.ai/rocm).
     * For versions later than v0.2.24 , first download the common version from [LM Studio](https://lmstudio.ai/).
 Then install the ROCms extension pack following the instructions here:
 [https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
+   * For versions later than v0.3.5 , simply download common version from [LM Studio](https://lmstudio.ai/), and get the rocm extension from developer mode in runtime .
 
 2. **Edit the Backend Manifest:**
     * **LM Studio versions before v0.2.25 and v0.2.28 (Maybe later):** Open this file:
@@ -26,9 +27,9 @@ Then install the ROCms extension pack following the instructions here:
     * Add your graphics card model to the list. For example, if you have an AMD780M, add `"gfx1103"`. You can
 find your card's model number online or in device manager.
 
-3. **Replace `llama.dll` and `ggml.dll`:**
+3. **Replace `llama.dll` and `ggml.dll` （ Notes For v0.3.5 or later ,no need to replace the llama.dll ,only need to rename the `ggml.dll` to`ggml_llamacpp.dll` replace the origianl one ):**
    * Find the `llama.dll` and `ggml.dll` file: It's located either in
-`C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7` (if you have supported Ollama files) or
+`C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7 or v6.1` (if you have supported Ollama files) or
 download it from
 [https://github.com/likelovewant/ollama-for-amd/releases](https://github.com/likelovewant/ollama-for-amd/releases)
 as `ollama-windows-amd64.zip`.
