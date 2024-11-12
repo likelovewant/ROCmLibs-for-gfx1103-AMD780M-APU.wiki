@@ -104,7 +104,7 @@ after done . try next step
 3. After `rdeps.py` completes, run 
 ```
 
-python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading--no-merge-architectures -t "C:\rocm\Tensile-rocm-5.7.0"
+python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading --no-merge-architectures -t "C:\rocm\Tensile-rocm-5.7.0"
 
 ```
 (adjust paths and architectures as needed).
