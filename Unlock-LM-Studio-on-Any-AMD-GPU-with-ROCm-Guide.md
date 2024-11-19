@@ -2,6 +2,13 @@
 
 This guide helps Windows users get their AMD graphics cards working with LM Studio. Linux users shouldn't face
 these issues.
+> [!IMPORTANT]
+>This guide is currently outdated due to breaking changes introduced in Ollama versions 0.4.0 and beyond.
+>**Here's how to proceed:**
+>* **If you need to continue using this method:** Refer to the backup script provided on each Ollama release page.
+>This script allows you to build the libraries with the appropriate Llama.cpp commit for compatibility.
+>* **For testing purposes:** You can use pre-built libraries from versions of Ollama *before* 0.4.0.
+>Please note that this guide may not be reliable for current Ollama versions Or LMS
 
 **Why is this necessary?** Officially supported ROCm drivers for LM Studio are limited, meaning many AMD graphics
 cards can only use the OpenCL version.
@@ -9,6 +16,7 @@ cards can only use the OpenCL version.
 **The solution:** We can compile ROCm ourselves to support your specific AMD graphics card.
 
 The steps maybe changes due to LM Studio update . However,the basic rule are same . ( make sure grab llama.dll and ggml.dll from ollama for amd builded with rocm5.7 ,update , from v0.3.4 ,lmstudio update the library to  rocm6.1.2 ) ( test work untill to latest 0.3.5)
+
 ###  Step-by-Step Guide:
 
 1. **Download and Install:**
