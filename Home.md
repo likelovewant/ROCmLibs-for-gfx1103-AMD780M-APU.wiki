@@ -188,6 +188,7 @@ your new `navi22` folder.
 
 
 * Carefully review the changes you make, as incorrect modifications can lead to errors.
+* Some pre-edit custome logic file available at [Custom-Logic-Files](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-Custom-Logic-Files-for-rx580-vega8-90c-navi10-navi12-navi14-navi22-navi23-navi24-rembrandt-navi26-phoenix.7z)
 
 **(Skip this for HIP 5.7, Necessary for HIP 6.1.2)**
 
