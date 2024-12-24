@@ -22,6 +22,8 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 [rocBLAS 3.1.0 for ROCm 5.7.0](https://github.com/ROCm/rocBLAS/releases/tag/rocm-5.7.0)
     * **ROCm 6.1.2:** Download `rocBLAS 4.1.2`
 [rocBLAS 4.1.2 for ROCm 6.1.2](https://github.com/ROCm/rocBLAS/releases/tag/rocm-6.1.2)
+   * **ROCm 6.2.4:** Download `rocBLAS 4.2.4`
+[rocBLAS 4.1.2 for ROCm 6.2.4](https://github.com/ROCm/rocBLAS/archive/refs/tags/rocm-6.2.4.zip)
 
 2. **Tensile:** Download the appropriate version:([https://github.com/ROCm/Tensile](https://github.com/ROCm/Tensile/releases))
    * **ROCm 5.7.0:**  Download `Tensile 4.38.0`
@@ -29,6 +31,9 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 
    * **ROCm 6.1.2:** Download `Tensile 4.40.0`
 [Tensile 4.40.0 for ROCm 6.1.2](https://github.com/ROCm/Tensile/releases/tag/rocm-6.1.2)
+
+   * **ROCm 6.2.4:** Download `Tensile 4.41.0`
+[Tensile 4.41.0 for ROCm 6.2.4](https://github.com/ROCm/Tensile/archive/refs/tags/rocm-6.2.4.zip)
 
 ##  Patching Tensile for ROCm (For Advanced Users)
 If you had a optimized logic for you gpu arche or [do edit as guide here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/wiki#note-editing-tensilecommonpy),you may skip this steps.especily build libs for xnack- features.
@@ -39,6 +44,7 @@ These steps are necessary for specific configurations of ROCm (without optimized
 
 * **ROCm 5.7.0:** Follow the instructions for "**For hip 5.7**" below.
 * **ROCm 6.1.2:** Follow the instructions for "**For hip 6.1.2**" below.
+* **ROCm 6.2.4:** Follow the instructions for "**For hip 6.2.4**" below.
 
 
 ###  Patches for Tensile:
@@ -59,7 +65,7 @@ These steps are necessary for specific configurations of ROCm (without optimized
    * If nothing appears after applying, it's patched successfully. Otherwise, you may need to manually add the
 patch content to `TensileCreateLibrary.py`, you may also skip this steps if you have optimized logic available.
 
-#### For hip 6.1.2:
+#### For hip 6.1.2 and forward:
 
 1. Download
 [Tensile-fix-fallback-arch-build-hip-6.1.2.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build-hip-6.1.2.patch).
@@ -78,7 +84,7 @@ patch content to `TensileCreateLibrary.py`.
 
 
 
-### ( Skip this step for ROCm 6.1.2 ) 
+### ( Skip this step for ROCm 6.1.2 and forward ) 
 Note: edit the line 41 in file rdeps.py for rocBLAS  ,The old repo has an outdated vckpg, which will lead to fail build.update the vcpkg ,by replace with the following line 
 ```
 git clone -b 2024.02.14 https://github.com/microsoft/vcpkg
@@ -190,7 +196,7 @@ your new `navi22` folder.
 * Carefully review the changes you make, as incorrect modifications can lead to errors.
 * Some pre-edit custome logic file available at [Custom-Logic-Files](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/rocBLAS-Custom-Logic-Files-for-rx580-vega8-90c-navi10-navi12-navi14-navi22-navi23-navi24-rembrandt-navi26-phoenix.7z)
 
-**(Skip this for HIP 5.7, Necessary for HIP 6.1.2)**
+**(Skip this for HIP 5.7, Necessary for HIP 6.1.2 and forward)**
 
 **Key Changes:**
 
