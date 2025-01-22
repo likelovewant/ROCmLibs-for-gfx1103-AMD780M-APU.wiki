@@ -1,0 +1,76 @@
+This guide walks you through building HIPBLASLT for ROCm on Windows. If you already have the libraries, you can skip this section!
+
+1， 
+```
+ git clone -b windows_gfx1201 https://github.com/ROCm/hipBLASLt/commits/windows_gfx1201/
+```
+2,  run 
+```
+python rdeps.py
+```
+3, run  
+```
+python remak.py -a "gfx1100" --msgpack
+```
+After done Locate your Compiled Files:
+
+hipblaslt.dll: Located in C:\ROCM\hipBLASLt\build\release\staging\ (or a similar path based on your build location).
+Tensile data files: Found within C:\ROCM\hipBLASLt\build\release\Tensile\library\ (adjust the path if needed).
+
+
+1, one bugs need to fix . `edit hipBLASLt\library\src\amd_detail\rocblaslt\src\kernels\compile_code_object.sh `， line 40 ，from` $clang_path `to `"$clang_path" `
+
+2, what if you arch not in support lists . For example `gfx1103 `
+
+simply serach `gfx1100` in the entire folder hipblaslt ,include the `tensilelite` directory , add the info ` gfx1103` in similiar sturcture in gfx1103 
+
+Mainly change , the files lists below 
+
+`hipBLASLt\library\src\amd_detail\rocblaslt\src\tensile_host.cpp`
+
+`cmakelists.txt`
+
+`hipBLASLt\tensilelite\Tensile\Common.py`
+
+`tensilelite\Tensile\Ops\AMaxGenerator.py`
+
+`hipBLASLt\tensilelite\Tensile\Ops\LayerNormGenerator.py`
+
+`hipBLASLt\tensilelite\Tensile\Source\CMakeLists.txt`
+
+`hipBLASLt\tensilelite\Tensile\Source\memory_gfx.h`
+
+`hipBLASLt\tensilelite\Tensile\Source\lib\include\Tensile\AMDGPU.hpp`
+
+`hipBLASLt\tensilelite\Tensile\Source\lib\include\Tensile\PlaceholderLibrary.hpp`
+
+`hipBLASLt\tensilelite\Tensile\Source\lib\include\Tensile\Serialization\Predicates.hpp`
+
+`hipBLASLt\tensilelite\Tensile\Source\lib\source\ocl\OclUtils.cpp`
+
+`hipBLASLt\tensilelite\Tensile\Utilities\tensile_generator\tensile_config_generator.py`
+
+3, get the logic  in `hipBLASLt\library\src\amd_detail\rocblaslt\src\Tensile\Logic\asm_full\` for your targe arch .
+
+Here's a step-by-step guide:
+
+Choose Your Architecture:
+
+Select an existing architecture folder within `hipBLASLt\library\src\amd_detail\rocblaslt\src\Tensile\Logic\asm_full\` (e.g., navi31). This will serve as a template for your new architecture.
+Create a new folder with the name of your target architecture (e.g., `navi3x`).
+Copy Files:
+
+Copy all the files from your chosen template folder into your new architecture folder.
+Modify Files:
+
+Open the copied files in a code editor (like VS Code or Visual Studio).
+Search for instances of navi31 and replace them with navi3x.
+Update any `gfx1100` references to `gfx113x` (or your target GPU's identifier).
+Find lines containing `ISA: [11, 0, 0] `and replace them with` ISA: [11, 0, x]`. (Remember to adjust the ISA code according to your GPU)
+"Rename all files within the new folder to reflect your architecture name (e.g., change 'navi31' to 'navi3x'). You can use a file renaming tool like 'File Rename APP', a free application available in the Windows Store, for this task."
+
+after that , you may edit `navi3x` into `hipBLASLt\tensilelite\Tensile\Common.py` with your target arche ` gfx110x` also (11, 0, x) into `globalParameters["SupportedISA"]`
+
+
+
+
