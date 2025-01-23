@@ -2,7 +2,7 @@ This guide walks you through building HIPBLASLT for ROCm on Windows. If you alre
 
 1， 
 ```
- git clone -b windows_gfx1201 https://github.com/ROCm/hipBLASLt/commits/windows_gfx1201/
+ git clone --branch windows_gfx1201 https://github.com/ROCm/hipBLASLt/commits/windows_gfx1201/
 ```
 2,  run 
 ```
