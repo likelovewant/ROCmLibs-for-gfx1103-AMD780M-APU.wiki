@@ -17,7 +17,7 @@ python rdeps.py
 ```
 3, run  
 ```
-python remak.py -a "gfx1100" --msgpack
+python rmake.py -a "gfx1100" --msgpack
 ```
 After done Locate your Compiled Files:
 
