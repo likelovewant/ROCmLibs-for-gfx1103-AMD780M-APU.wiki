@@ -4,6 +4,13 @@ This guide walks you through building HIPBLASLT for ROCm on Windows. If you alre
 ```
  git clone --branch windows_gfx1201 https://github.com/ROCm/hipBLASLt/commits/windows_gfx1201/
 ```
+
+```
+cd hiplbaslt
+git checkout commit d9083e69fdaa01326b7b901511ee6770971f921a 
+```
+Note： the build steps are based on this commit .and the update maybreak this , you may adjust it as necessary.
+
 2,  run 
 ```
 python rdeps.py
