@@ -78,6 +78,24 @@ Find lines containing `ISA: [11, 0, 0] `and replace them with` ISA: [11, 0, x]`.
 
 after that , you may edit `navi3x` into `hipBLASLt\tensilelite\Tensile\Common.py` with your target arche ` gfx110x` also (11, 0, x) into `globalParameters["SupportedISA"]`
 
+For some official not support arches now , eg gfx1030 ... gfx103x series , 
 
+you may refer those self-tunning guides to get the logic file used in `hipBLASLt\library\src\amd_detail\rocblaslt\src\Tensile\Logic\asm_full\`
+
+https://github.com/ROCm/hipBLASLt/blob/develop/docs/how-to-use-hipblaslt-tuning-utility.rst
+
+https://github.com/ROCm/hipBLASLt/tree/develop/tensilelite/Tensile/Utilities/tensile_generator
+
+or more detailed for MI300X example .
+
+https://github.com/ROCm/ROCm/blob/develop/docs/how-to/tuning-guides/mi300x/workload.rst#rocm-library-tuning
+
+However , thare are not enought templated to further tunning without much knowledage about gemma , you may refer to 
+
+`template.yaml` in [test](https://github.com/ROCm/hipBLASLt/tree/develop/tensilelite/Tensile/Tests)
+
+For example : tensilelite/Tensile/`Tests/common/gemm/fp8fp16mix_hhs.yaml` are enable to tunning mix fp8 and fp16.
+
+or get some help from AI helper . ChatGPT , Deepseek ...
 
 
