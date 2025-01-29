@@ -78,6 +78,17 @@ Find lines containing `ISA: [11, 0, 0] `and replace them with` ISA: [11, 0, x]`.
 
 after that , you may edit `navi3x` into `hipBLASLt\tensilelite\Tensile\Common.py` with your target arche ` gfx110x` also (11, 0, x) into `globalParameters["SupportedISA"]`
 
+For tunning , you may need to build with Clients in Linux 
+```
+
+./install.sh -idc -a gfx1100
+
+```
+while on windows ( failed to build benchmark clients on test machine on currecntly branch).
+
+```
+python rmake.py -a "gfx1100" --no-msgpack -c
+```
 For some official not support arches now , eg gfx1030 ... gfx103x series , 
 
 you may refer those self-tunning guides to get the logic file used in `hipBLASLt\library\src\amd_detail\rocblaslt\src\Tensile\Logic\asm_full\`
