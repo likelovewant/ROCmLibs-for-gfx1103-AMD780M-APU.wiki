@@ -32,10 +32,12 @@ Then install the ROCms extension pack following the instructions here:
 `C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\backend-`C:\Users\Username\AppData\Local\LM-Studio\app-0.2.24\esources\app\.webpack\main\build\Release\llama_rocm\backend-manifest.json`( change the path for different version)
     * **LM Studio versions v0.2.25 or later:** Open this file:
 `C:\Users\Username\.cache\lm-studio\extensions\backends\win-llama-rocm-lm\backend-manifest.json`
+    * **LM Studio versions v0.3.9 or later:** Open this file:
+`C:\Users\Username\.lmstudio\extensions\backends\llama.cpp-win-x86_64-amd-rocm-avx2-1.10.0(name may changes due to update)\backend-manifest.json`
     * Add your graphics card model to the list. For example, if you have an AMD780M, add `"gfx1103"`. You can
 find your card's model number online or in device manager.
 
-3. **Replace `llama.dll` and `ggml.dll` （ Notes For v0.3.5 or later ,no need to replace the llama.dll ,only need to rename the `ggml.dll` to`ggml_llamacpp.dll` replace the origianl one ):**
+3. **Replace `llama.dll` and `ggml.dll` or `ggml-hip.dll`（ Notes For v0.3.5 or later ,no need to replace the llama.dll ,only need to rename the `ggml.dll` to`ggml_llamacpp.dll` replace the origianl one, while from v0.3.9 , may only need replace `ggml-hip.dll` ):**
    * Find the `llama.dll` and `ggml.dll` file: It's located either in
 `C:\Users\Username\AppData\Local\Programs\Ollama\ollama_runners\rocm_v5.7 or v6.1` (if you have supported Ollama files) or
 download it from
@@ -45,6 +47,7 @@ as `ollama-windows-amd64.zip`.
 v0.1.46. Earlier versions may be more stable.
    * Replace the existing `llama.dll` and `ggml.dll` file in the same folder as your backend-manifest.json with the downloaded
 one.
+ * **For version 0.3.9 or later :**  you may get a `ggml-hip.dll` by self-build llama.cpp via rocm in `llama.cpp\build\bin` replace the same libs in rocm extension.make sure git checkout to the same commit in the lmstuido release note , eg , git checkout 90d987b , then build llama.cpp .
 
 ## Troubleshooting Ollama Llama.cpp with LM Studio
 
@@ -80,6 +83,8 @@ Studio.
 `C:\Users\Username\AppData\LM-Studio\app-0.2.24\resources\app\.webpack\main\build\Release\llama_rocm\bin`
     * **LM Studio versions v0.2.25 or later:** Find the files in this folder:
 `C:\Users\Username\.cache\lm-studio\extensions\backends\vendor\win-llama-rocm-vendor`
+    * **LM Studio versions v0.3.9 or later:** Find the files in this folder:
+`C:\Users\Username\.lmstudio\extensions\backends\vendor\win-llama-rocm-vendor-v3` (name may changes due to update, currently need rocm6.1.2 rocmlibs)
 
    If you don't have them, download them from [this repo](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases) or build your own `rocblas.dll` following the instructions on the wiki. Make sure to replace the existing files with the new ones for your GPU models.
 
