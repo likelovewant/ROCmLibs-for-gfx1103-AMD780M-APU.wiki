@@ -25,7 +25,7 @@ Studio](http://lmstudio.ai/rocm).
     * For versions later than v0.2.24 , first download the common version from [LM Studio](https://lmstudio.ai/).
 Then install the ROCms extension pack following the instructions here:
 [https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md](https://github.com/lmstudio-ai/configs/blob/main/Extension-Pack-Instructions.md)
-   * For versions later than v0.3.5 , simply download common version from [LM Studio](https://lmstudio.ai/), and get the rocm extension from developer mode in runtime .
+    * For versions later than v0.3.5 , simply download common version from [LM Studio](https://lmstudio.ai/), and get the rocm extension from developer mode in runtime .
 
 2. **Edit the Backend Manifest:**
     * **LM Studio versions before v0.2.25 and v0.2.28 (Maybe later):** Open this file:
@@ -47,7 +47,8 @@ as `ollama-windows-amd64.zip`.
 v0.1.46. Earlier versions may be more stable.
    * Replace the existing `llama.dll` and `ggml.dll` file in the same folder as your backend-manifest.json with the downloaded
 one.
- * **For version 0.3.9 or later :**  you may get a `ggml-hip.dll` by self-build llama.cpp via rocm in `llama.cpp\build\bin` replace the same libs in rocm extension.make sure git checkout to the same commit in the lmstuido release note , eg , git checkout 90d987b , then build llama.cpp .
+  
+  * **For version 0.3.9 or later :**  you may get a `ggml-hip.dll` by self-build [llama.cpp with your rocm support arches](https://github.com/ggerganov/llama.cpp/blob/master/docs/build.md#hip) in `llama.cpp\build\bin` replace the same libs in rocm extension.make sure git checkout to the same commit in the lmstuido release note , eg , git checkout 90d987b , then build llama.cpp .
 
 ## Troubleshooting Ollama Llama.cpp with LM Studio
 
